@@ -12,63 +12,6 @@ products = [
     {"id": 5, "name": "Keyboard", "price": 1500}
 ]
 
-HOME_PAGE = """
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Python E-Commerce Store</title>
-    <style>
-        body { font-family: Arial; margin: 40px; background: #f4f4f4; }
-        h1 { color: #222; }
-        .product {
-            background: white; padding: 20px; margin: 15px;
-            display: inline-block; width: 200px; border-radius: 8px;
-        }
-        button {
-            background: #007bff; color: white; padding: 10px;
-            border: none; cursor: pointer;
-        }
-        a { text-decoration: none; }
-    </style>
-</head>
-<body>
-    <h1>Welcome to Python E-Commerce Store</h1>
-    <a href="/cart">View Cart ({{ cart_count }})</a>
-    <hr>
-    {% for product in products %}
-    <div class="product">
-        <h3>{{ product.name }}</h3>
-        <p>Price: Rs. {{ product.price }}</p>
-        <form action="/add/{{ product.id }}" method="post">
-            <button type="submit">Add to Cart</button>
-        </form>
-    </div>
-    {% endfor %}
-</body>
-</html>
-"""
-
-CART_PAGE = """
-<h1>Shopping Cart</h1>
-{% if cart %}
-    {% for item in cart %}
-        <p>{{ item.name }} - Rs. {{ item.price }}</p>
-    {% endfor %}
-    <h3>Total: Rs. {{ total }}</h3>
-    <a href="/checkout">Place Order</a>
-{% else %}
-    <p>Your cart is empty.</p>
-{% endif %}
-<br><br>
-<a href="/">Continue Shopping</a>
-"""
-
-SUCCESS_PAGE = """
-<h1>Order Placed Successfully!</h1>
-<p>Thank you for shopping with us.</p>
-<a href="/">Continue Shopping</a>
-"""
-
 @app.route("/")
 def home():
     cart_count = sum(session.get("cart", {}).values())
